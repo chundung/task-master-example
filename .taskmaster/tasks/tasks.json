@@ -1,0 +1,677 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "프로젝트 기본 설정 및 HTML 구조 설계",
+        "description": "개인 프로필 웹사이트의 기본 파일 구조(index.html, style.css, script.js)를 설정하고, PRD에 명시된 각 섹션(Header, About Me, Skills, Projects, Contact, Footer)에 대한 시맨틱 HTML 마크업을 작성합니다.",
+        "details": "주요 작업: 1. `index.html` 파일 생성 및 기본 HTML5 보일러플레이트 추가. 2. `<header>`, `<main>`, `<footer>` 태그로 레이아웃 구성. 3. `<main>` 내부에 `<section>` 태그를 사용하여 'About Me', 'Skills', 'Projects', 'Contact' 영역 구분. 4. `style.css` 및 `script.js` 파일을 HTML에 연결.",
+        "testStrategy": "브라우저에서 `index.html` 파일을 열었을 때 제목과 각 섹션의 기본 헤딩이 올바르게 표시되는지 확인합니다. 개발자 도구의 Elements 탭에서 HTML 구조가 시맨틱하게 작성되었는지 검토합니다.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "index.html 파일 생성 및 HTML5 기본 구조 설정",
+            "description": "프로젝트 루트에 `index.html` 파일을 생성하고, 웹사이트의 기본이 되는 HTML5 보일러플레이트 코드를 작성합니다. 문서 언어는 'ko'로 설정하고, 페이지 제목을 지정합니다.",
+            "dependencies": [],
+            "details": "`<!DOCTYPE html>`, `<html>`, `<head>`, `<body>` 태그를 포함한 기본 구조를 작성합니다. `<head>` 내부에는 `<meta charset=\"UTF-8\">`, `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`, `<title>개인 프로필</title>`을 추가합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 `index.html` 파일을 열었을 때 탭의 제목이 '개인 프로필'로 올바르게 표시되는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "CSS 및 JavaScript 파일 연결",
+            "description": "`index.html` 파일에 `style.css`와 `script.js` 파일을 연결하여, 향후 스타일링과 동적 기능 구현을 위한 준비를 합니다.",
+            "dependencies": [],
+            "details": "`index.html`의 `<head>` 태그 내에 `<link rel=\"stylesheet\" href=\"style.css\">`를 추가합니다. `<body>` 태그가 닫히기 직전에 `<script src=\"script.js\"></script>`를 추가합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 개발자 도구의 'Network' 탭을 열고 페이지를 새로고침했을 때, `style.css`와 `script.js` 파일이 오류 없이(상태 코드 200) 로드되는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "시맨틱 레이아웃 태그(<header>, <main>, <footer>) 구조화",
+            "description": "`<body>` 태그 내에 페이지의 주요 영역을 의미론적으로 구분하기 위해 `<header>`, `<main>`, `<footer>` 태그를 사용하여 기본 레이아웃을 구성합니다.",
+            "dependencies": [],
+            "details": "`<body>` 태그 안에 `<header>`, `<main>`, `<footer>` 태그를 순서대로 배치합니다. 각 태그 안에는 임시로 내용을 식별할 수 있는 텍스트(예: 'Header', 'Main Content', 'Footer')를 넣어 구조를 명확히 합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 `index.html`을 열었을 때, 'Header', 'Main Content', 'Footer' 텍스트가 순서대로 표시되는지 확인하고, 개발자 도구에서 해당 태그들이 `<body>`의 직계 자식으로 존재하는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "<main> 내부에 주요 섹션(<section>) 정의",
+            "description": "`<main>` 태그 내부에 'About Me', 'Skills', 'Projects', 'Contact' 영역을 구분하기 위한 `<section>` 태그들을 생성하고, 각 섹션에 고유 ID와 제목을 부여합니다.",
+            "dependencies": [],
+            "details": "`<main>` 태그 안에 4개의 `<section>` 태그를 추가합니다. 각 `<section>`에는 고유한 `id` 속성(`about`, `skills`, `projects`, `contact`)을 부여하고, `<h2>` 태그를 사용하여 각 섹션의 제목(예: `<h2>About Me</h2>`)을 작성합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 화면에 'About Me', 'Skills', 'Projects', 'Contact' 제목들이 순서대로 표시되는지 확인합니다. 개발자 도구에서 각 `<section>` 태그가 올바른 `id`와 `<h2>`를 가지고 있는지 검사합니다."
+          },
+          {
+            "id": 5,
+            "title": "Header 및 Footer에 기본 콘텐츠 추가",
+            "description": "웹사이트의 정체성을 나타내는 기본 정보를 `<header>`와 `<footer>`에 추가하여 페이지의 기본 구조를 완성합니다.",
+            "dependencies": [],
+            "details": "`<header>` 태그 내부에 `<h1>` 태그를 사용하여 웹사이트의 주 제목(예: '홍길동의 포트폴리오')을 추가합니다. `<footer>` 태그 내부에는 `<p>` 태그를 사용하여 저작권 정보(예: `&copy; 2024 Your Name. All rights reserved.`)를 추가합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 페이지 상단에 `<h1>` 제목이, 페이지 하단에 저작권 문구가 올바르게 표시되는지 확인합니다."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "고정 헤더 및 내비게이션 구현",
+        "description": "페이지 상단에 고정되어 스크롤 시에도 항상 보이는 헤더를 구현합니다. 헤더에는 이름/로고와 각 섹션으로 부드럽게 스크롤되는 내비게이션 링크를 포함합니다.",
+        "details": "주요 작업: 1. CSS `position: fixed` 속성을 사용하여 헤더를 상단에 고정. 2. 내비게이션 메뉴(`<ul>`, `<li>`, `<a>`)를 만들고 각 링크가 해당 섹션의 ID를 가리키도록 설정 (`href='#about'`). 3. JavaScript를 사용하여 링크 클릭 시 `scroll-behavior: smooth` 효과를 구현합니다.",
+        "testStrategy": "페이지를 스크롤할 때 헤더가 상단에 고정되어 있는지 확인합니다. 각 내비게이션 링크를 클릭했을 때 해당 섹션으로 부드럽게 이동하는지 테스트합니다.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "index.html에 헤더 마크업 구조 추가",
+            "description": "<header> 태그 내부에 웹사이트 이름/로고를 표시할 요소(예: `<h1>` 또는 `div.logo`)와 내비게이션 메뉴(<nav><ul><li><a>...</a></li></ul></nav>)를 추가합니다. 각 <a> 태그의 href 속성은 '#about', '#skills', '#projects', '#contact' 등 해당 섹션의 ID를 가리키도록 설정합니다.",
+            "dependencies": [],
+            "details": "index.html 파일의 <body> 태그 바로 아래에 있는 <header> 태그를 찾습니다. 내부에 로고 역할을 할 `<h1>Your Name</h1>`과 내비게이션을 담을 `<nav>` 태그를 생성합니다. nav 태그 안에는 `<ul>`과 각 섹션으로 연결되는 `<li><a href=\"#section-id\">Section Name</a></li>` 형태의 목록을 만듭니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 index.html을 열었을 때 헤더 영역에 이름과 내비게이션 링크 목록이 표시되는지 확인합니다. 각 링크를 클릭했을 때 URL이 '#section-id'로 변경되며 해당 섹션으로 즉시 이동하는지(기본 동작) 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "CSS로 헤더 기본 레이아웃 및 스타일 적용",
+            "description": "style.css 파일에 헤더의 기본 스타일을 정의합니다. Flexbox를 사용하여 로고와 내비게이션 메뉴를 양쪽으로 정렬하고, 헤더의 배경색, 패딩, 그림자 효과 등을 추가하여 시각적 계층을 부여합니다.",
+            "dependencies": [
+              "2.1"
+            ],
+            "details": "`header` 선택자에 `display: flex`, `justify-content: space-between`, `align-items: center`, `padding`, `background-color`, `box-shadow` 등의 속성을 적용합니다. `nav ul`에도 `display: flex`, `list-style: none`을 적용하여 링크를 가로로 배치합니다.",
+            "status": "done",
+            "testStrategy": "헤더의 배경색과 패딩이 적용되었는지 확인합니다. 로고는 왼쪽에, 내비게이션 메뉴는 오른쪽에 정렬되어 표시되는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "CSS position: fixed를 사용하여 헤더 상단에 고정",
+            "description": "헤더가 스크롤 시에도 상단에 고정되도록 style.css에서 header 선택자에 `position: fixed`, `top: 0`, `width: 100%` 속성을 적용합니다. 고정 헤더로 인해 본문 콘텐츠가 가려지는 현상을 해결하기 위해 body 또는 main 요소에 `padding-top`을 추가합니다.",
+            "dependencies": [
+              "2.2"
+            ],
+            "details": "`header`에 `position: fixed`, `top: 0`, `left: 0`, `right: 0` (또는 `width: 100%`), `z-index: 1000`을 추가합니다. JavaScript를 사용하여 헤더의 높이를 동적으로 계산하고, 그 높이만큼 `document.body.style.paddingTop`을 설정하거나, CSS에서 고정된 값으로 `main` 태그에 `padding-top`을 부여합니다.",
+            "status": "done",
+            "testStrategy": "페이지를 아래로 스크롤할 때 헤더가 화면 상단에 계속 보이는지 확인합니다. 페이지 최상단으로 이동했을 때 헤더가 본문의 첫 번째 섹션 제목을 가리지 않는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "내비게이션 링크 스타일링 및 호버 효과 추가",
+            "description": "style.css에서 내비게이션 링크(<a>)의 밑줄을 제거하고 폰트 색상, 크기, 여백을 지정합니다. 사용자가 링크 위에 마우스를 올렸을 때 시각적 피드백을 주기 위해 `:hover` 가상 클래스를 사용하여 색상이 변경되는 효과를 추가합니다.",
+            "dependencies": [
+              "2.2"
+            ],
+            "details": "`header nav a` 선택자를 사용하여 `text-decoration: none`, `color`, `padding`, `font-weight` 등을 설정합니다. `header nav a:hover` 선택자에는 `color`나 `text-decoration: underline` 등 사용자의 상호작용에 반응하는 스타일을 추가합니다.",
+            "status": "done",
+            "testStrategy": "내비게이션 링크들이 디자인에 맞게 스타일링 되었는지 확인합니다. 각 링크에 마우스를 올렸을 때 색상이 바뀌는 등 호버 효과가 정상적으로 작동하는지 확인합니다."
+          },
+          {
+            "id": 5,
+            "title": "JavaScript로 부드러운 스크롤 기능 구현",
+            "description": "script.js에서 모든 내비게이션 링크에 클릭 이벤트 리스너를 추가합니다. 클릭 시 `event.preventDefault()`로 기본 동작을 막고, `href` 속성 값을 읽어와 목표 섹션 요소를 찾습니다. `element.scrollIntoView({ behavior: 'smooth' })`를 사용하여 해당 섹션으로 부드럽게 스크롤되도록 구현합니다.",
+            "dependencies": [
+              "2.1",
+              "2.3"
+            ],
+            "details": "`document.querySelectorAll('header nav a')`로 모든 링크를 선택하고 `forEach` 루프를 돕니다. 각 링크에 `addEventListener('click', function(e) { ... })`를 추가합니다. 이벤트 핸들러 내부에서 `e.preventDefault()`를 호출하고, `this.getAttribute('href')`로 ID를 가져와 `document.querySelector()`로 해당 요소를 찾은 뒤 `scrollIntoView`를 실행합니다.",
+            "status": "done",
+            "testStrategy": "각 내비게이션 링크를 클릭했을 때, 페이지가 즉시 점프하지 않고 해당 섹션으로 부드럽게 스크롤되는지 확인합니다. 모든 링크가 올바른 섹션으로 이동하는지 테스트합니다."
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "'About Me' 섹션 개발",
+        "description": "프로필 사진, 이름, 직책, 그리고 간결한 자기소개를 포함하는 'About Me' 섹션을 구현합니다. 깔끔하고 전문적인 인상을 주도록 스타일링합니다.",
+        "details": "주요 작업: 1. 프로필 사진을 위한 `<img>` 태그 추가 (웹 접근성을 위해 `alt` 속성 포함). 2. 이름과 직책을 위한 헤딩 태그(`<h1>`, `<h2>`) 사용. 3. 자기소개를 위한 `<p>` 태그 사용. 4. CSS Flexbox 또는 Grid를 사용하여 이미지와 텍스트를 조화롭게 배치합니다.",
+        "testStrategy": "프로필 사진과 텍스트 콘텐츠가 디자인 요구사항에 맞게 올바르게 표시되는지 확인합니다. 이미지에 `alt` 텍스트가 제대로 포함되었는지 검토합니다.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "'About Me' 섹션의 기본 HTML 구조 추가",
+            "description": "index.html 파일의 `<section id=\"about\">` 내부에 프로필 사진, 이름, 직책, 자기소개를 위한 시맨틱 HTML 요소를 추가합니다.",
+            "dependencies": [],
+            "details": "프로필 사진을 위한 `div`와 `<img>` 태그, 그리고 텍스트 콘텐츠(이름, 직책, 소개)를 감싸는 별도의 `div`를 포함한 기본 구조를 만듭니다. `<img>` 태그에는 웹 접근성을 위해 구체적인 `alt` 속성을 반드시 포함하고, 임시 이미지 경로(`assets/images/profile.jpg`)를 사용합니다. 이름은 `<h1>`, 직책은 `<h2>`, 자기소개는 `<p>` 태그를 사용하여 마크업합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 index.html을 열었을 때 'About Me' 섹션에 깨진 이미지 아이콘과 텍스트 콘텐츠가 순서대로 표시되는지 확인합니다. 개발자 도구에서 HTML 구조가 의도한 대로 작성되었는지 검토합니다."
+          },
+          {
+            "id": 2,
+            "title": "프로필 이미지 에셋 추가 및 경로 설정",
+            "description": "프로젝트에 사용할 프로필 사진을 추가하고 HTML에서 올바른 경로를 참조하도록 설정합니다.",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "프로젝트 루트에 `assets/images` 디렉토리를 생성합니다. 해당 디렉토리에 `profile.jpg` (또는 적절한 이름)라는 이름으로 사용할 프로필 사진 파일을 추가합니다. 1번 서브태스크에서 작성한 `index.html`의 `<img>` 태그 `src` 속성이 이 파일을 정확히 가리키도록 수정합니다. (예: `src=\"assets/images/profile.jpg\"`)",
+            "status": "done",
+            "testStrategy": "브라우저를 새로고침했을 때, 깨진 이미지 아이콘 대신 실제 프로필 사진이 정상적으로 로드되는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "'About Me' 섹션 텍스트 및 이미지 기본 스타일링",
+            "description": "style.css 파일에 'About Me' 섹션의 텍스트(이름, 직책, 소개)와 프로필 이미지에 대한 기본적인 스타일을 적용하여 전문적인 느낌을 줍니다.",
+            "dependencies": [
+              "3.1",
+              "3.2"
+            ],
+            "details": "`#about h1`, `#about h2`, `#about p` 선택자를 사용하여 폰트 크기, 색상, 라인 높이 등을 조정합니다. `#about img` 선택자를 사용하여 이미지의 크기(예: `max-width: 200px`), `border-radius: 50%`를 이용한 원형 모양, 그리고 `box-shadow`를 이용한 그림자 효과 등을 추가합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 텍스트의 가독성이 향상되고 이미지가 원형으로 스타일링 되었는지 시각적으로 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "Flexbox를 사용한 레이아웃 배치",
+            "description": "CSS Flexbox를 사용하여 'About Me' 섹션의 프로필 이미지와 텍스트 콘텐츠를 데스크톱 화면에서 가로로 나란히 배치합니다.",
+            "dependencies": [
+              "3.1",
+              "3.3"
+            ],
+            "details": "`#about` 섹션 컨테이너에 `display: flex`를 적용합니다. `align-items: center`를 사용하여 수직 중앙 정렬하고, `justify-content: center` 및 `gap` 속성을 사용하여 이미지와 텍스트 컨테이너 사이에 적절한 간격을 만듭니다.",
+            "status": "done",
+            "testStrategy": "브라우저 창의 너비가 넓을 때(예: 1024px 이상) 프로필 이미지와 텍스트 블록이 나란히 배치되고 보기 좋게 정렬되었는지 확인합니다."
+          },
+          {
+            "id": 5,
+            "title": "'About Me' 섹션 반응형 디자인 적용",
+            "description": "모바일과 같은 작은 화면 크기에서 'About Me' 섹션의 레이아웃이 자연스럽게 보이도록 미디어 쿼리를 추가합니다.",
+            "dependencies": [
+              "3.4"
+            ],
+            "details": "`style.css`에 `@media (max-width: 768px)`와 같은 미디어 쿼리 분기점을 추가합니다. 화면이 좁아지면 `#about` 컨테이너의 `flex-direction: column`으로 변경하여 이미지가 텍스트 위로 오도록 수직으로 쌓습니다. 또한, `text-align: center`를 적용하여 콘텐츠를 중앙 정렬합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 개발자 도구의 반응형 디자인 모드를 사용하여 화면 너비를 768px 이하로 줄였을 때, 레이아웃이 수직으로 변경되고 콘텐츠가 중앙 정렬되는지 확인합니다."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "'Skills' 섹션 개발",
+        "description": "보유한 기술 스택을 분야별(Frontend, Backend 등)로 그룹화하여 목록 형태로 보여주는 'Skills' 섹션을 구현합니다.",
+        "details": "주요 작업: 1. 각 기술 분야별로 소제목(`<h3>`)과 목록(`<ul>`)을 사용하여 구조화. 2. 각 기술 항목을 `<li>` 태그로 나열. 3. 가독성을 높이기 위해 적절한 간격과 스타일을 적용합니다.",
+        "testStrategy": "기술 스택이 PRD에 명시된 대로 분야별로 그룹화되어 표시되는지 확인합니다. 목록이 시각적으로 명확하고 읽기 쉬운지 검토합니다.",
+        "priority": "medium",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "`index.html`에 Skills 섹션의 기본 HTML 구조 추가",
+            "description": "'Frontend', 'Backend', 'Tools' 등 기술 분야별로 그룹을 나누고, 각 그룹에 `<h3>` 소제목과 기술 목록을 담을 `<ul>` 태그를 추가합니다. 각 기술은 `<li>` 태그를 사용하여 나열합니다.",
+            "dependencies": [],
+            "details": "`index.html` 파일의 `<section id=\"skills\">` 내부에 최소 3개 이상의 기술 그룹(예: Frontend, Backend, Tools)을 구성합니다. 각 그룹을 `<div class=\"skill-category\">`로 감싸고, 내부에 `<h3>`와 `<ul>`를 사용하여 구조를 만듭니다. 각 `<ul>` 안에는 3-5개의 관련 기술을 `<li>`로 추가합니다.",
+            "status": "done",
+            "testStrategy": "`index.html`을 브라우저에서 열었을 때 Skills 섹션에 그룹 제목과 기술 목록이 텍스트 형태로 표시되는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "`style.css`에 Skills 섹션의 전체 레이아웃 스타일링",
+            "description": "기술 그룹들이 보기 좋게 정렬되도록 Skills 섹션 내부에 Flexbox 또는 Grid 레이아웃을 적용합니다. 화면 크기에 따라 적절히 반응하도록 설정합니다.",
+            "dependencies": [
+              "4.1"
+            ],
+            "details": "기술 그룹들을 감싸는 컨테이너 `<div class=\"skills-container\">`를 `index.html`에 추가하고, `style.css`에서 이 컨테이너에 `display: flex;`, `flex-wrap: wrap;`, `justify-content: center;`, `gap: 1rem;`과 같은 스타일을 적용하여 그룹들을 중앙 정렬하고 여러 줄로 표시되도록 합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 창 크기를 조절했을 때 기술 그룹들이 여러 줄로 나뉘어 정상적으로 배치되는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "기술 그룹 컨테이너(`skill-category`) 스타일링",
+            "description": "각 기술 그룹(소제목과 목록을 포함하는 단위)을 시각적으로 구분하기 위해 배경색, 테두리, 그림자 효과 등을 추가하여 카드 형태로 디자인합니다.",
+            "dependencies": [
+              "4.2"
+            ],
+            "details": "`style.css`에서 `.skill-category` 클래스 선택자를 사용하여 스타일을 적용합니다. 예: `background-color: #fff;`, `border: 1px solid #ddd;`, `border-radius: 8px;`, `padding: 1.5rem;`, `box-shadow: 0 2px 4px rgba(0,0,0,0.1);`, `flex-basis: 300px;` (최소 너비 설정).",
+            "status": "done",
+            "testStrategy": "각 기술 그룹이 독립된 카드 형태로 명확하게 구분되어 보이는지 시각적으로 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "개별 기술 항목(`<li>`)을 태그 형태로 스타일링",
+            "description": "기본 불릿 목록 형태의 기술 항목을 뱃지 또는 태그 형태로 디자인하여 가독성과 시각적 매력을 높입니다.",
+            "dependencies": [
+              "4.3"
+            ],
+            "details": "`style.css`에서 `.skill-category ul`의 `list-style-type: none;` 및 `padding: 0;`으로 기본 스타일을 제거합니다. `.skill-category li`에 `display: inline-block;`, `background-color: #e0e0e0;`, `color: #333;`, `padding: 0.5rem 1rem;`, `margin: 0.25rem;`, `border-radius: 5px;` 등의 스타일을 적용합니다.",
+            "status": "done",
+            "testStrategy": "기술 목록의 각 항목이 기본 불릿 포인트가 아닌, 스타일이 적용된 태그 형태로 표시되는지 확인합니다."
+          },
+          {
+            "id": 5,
+            "title": "소제목(`<h3>`) 스타일 및 전체 간격 최종 조정",
+            "description": "기술 그룹의 소제목(`<h3>`) 스타일을 지정하고, 섹션 제목(`<h2>`), 그룹, 개별 항목 간의 여백(margin, padding)을 최종적으로 조정하여 전체적인 균형과 가독성을 확보합니다.",
+            "dependencies": [
+              "4.4"
+            ],
+            "details": "`style.css`에서 `.skill-category h3`에 `margin-top: 0;`, `border-bottom: 2px solid #007bff;`, `padding-bottom: 0.5rem;`, `margin-bottom: 1rem;` 과 같은 스타일을 적용하여 소제목을 강조합니다. 섹션 전체의 상하좌우 여백을 검토하고 최종 조정합니다.",
+            "status": "done",
+            "testStrategy": "Skills 섹션의 모든 요소(제목, 소제목, 태그)가 적절한 간격을 유지하며 시각적으로 안정적인 레이아웃을 갖추었는지 확인합니다."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "'Projects' 섹션 카드 UI 구현",
+        "description": "수행했던 주요 프로젝트들을 카드 형태로 나열하는 'Projects' 섹션을 구현합니다. 각 카드에는 프로젝트 이름, 설명, 사용 기술, 관련 링크가 포함됩니다.",
+        "details": "주요 작업: 1. CSS Grid 또는 Flexbox를 사용하여 반응형 카드 레이아웃 생성. 2. 각 카드에 프로젝트 이름(`<h4>`), 설명(`<p>`), 기술 스택 목록, GitHub/데모 링크(`<a>`)를 포함. 3. 카드에 마우스를 올렸을 때(hover) 시각적 효과를 추가하여 상호작용성을 높입니다.",
+        "testStrategy": "프로젝트 카드들이 그리드 형태로 잘 정렬되는지 확인합니다. 각 카드에 포함된 정보가 정확하고 링크가 올바르게 작동하는지 테스트합니다.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "'Projects' 섹션 기본 HTML 구조 생성",
+            "description": "index.html 파일에 'Skills' 섹션 다음에 새로운 `<section>`을 추가합니다. 이 섹션에는 `id=\"projects\"`를 부여하고, 다른 섹션과 일관성을 유지하기 위해 `<h2>Projects</h2>` 제목과 프로젝트 카드들을 담을 컨테이너 `div`를 포함시킵니다.",
+            "dependencies": [],
+            "details": "index.html을 열고, `<section id=\"skills\">` 블록 다음에 `<section id=\"projects\" class=\"section\">`을 추가합니다. 내부에 `<div class=\"container\">`를 만들고, 그 안에 `<h2>Projects</h2>`와 프로젝트 카드들을 래핑할 `<div class=\"projects-grid\">`를 추가합니다.",
+            "status": "done",
+            "testStrategy": "index.html을 브라우저에서 열었을 때 'Projects'라는 제목이 'Skills' 섹션 아래에 표시되는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "CSS Grid를 이용한 반응형 카드 레이아웃 구현",
+            "description": "css/style.css 파일에 `.projects-grid` 클래스에 대한 스타일을 추가하여 프로젝트 카드들을 위한 반응형 그리드 레이아웃을 생성합니다. 데스크톱에서는 여러 열로, 모바일에서는 한 열로 표시되도록 설정합니다.",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "`display: grid;`를 사용하고, `grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));` 속성을 적용하여 유연한 그리드를 만듭니다. 카드 사이의 간격을 위해 `gap` 속성을 추가합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 창 크기를 조절하면서 카드 그리드의 열 개수가 화면 너비에 따라 자동으로 변경되는지 확인합니다. 작은 화면(모바일)에서는 카드가 한 줄로 쌓이는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "개별 프로젝트 카드 HTML 구조 및 콘텐츠 추가",
+            "description": "`.projects-grid` 컨테이너 내부에 최소 2개의 샘플 프로젝트 카드를 위한 HTML 구조를 작성합니다. 각 카드는 프로젝트 이름, 간단한 설명, 사용된 기술 스택 목록, 그리고 GitHub/데모 링크를 포함해야 합니다.",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "각 카드를 `<div class=\"project-card\">`로 래핑합니다. 내부에는 `<h4>` (이름), `<p>` (설명), 기술 스택을 위한 `<ul class=\"tech-stack\">`과 `<li>` 태그들, 그리고 링크를 위한 `<div class=\"project-links\">`와 `<a>` 태그를 포함시킵니다.",
+            "status": "done",
+            "testStrategy": "HTML 렌더링 결과, 각 카드에 프로젝트 이름, 설명, 기술 목록, 링크가 구조적으로 올바르게 표시되는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "프로젝트 카드 기본 스타일링 적용",
+            "description": "css/style.css 파일에 `.project-card` 및 그 하위 요소들에 대한 CSS 스타일을 적용합니다. 카드에 배경색, 패딩, 테두리, 그림자 효과를 추가하여 시각적으로 구분되도록 만듭니다.",
+            "dependencies": [
+              "5.2",
+              "5.3"
+            ],
+            "details": "`.project-card`에 `background-color`, `padding`, `border-radius`, `box-shadow`를 적용합니다. `.tech-stack li`에는 배경색과 패딩을 주어 태그처럼 보이게 스타일링하고, `.project-links a`에는 아이콘이나 텍스트 스타일을 적용합니다.",
+            "status": "done",
+            "testStrategy": "스타일이 적용된 프로젝트 카드들이 디자인적으로 일관성 있고 가독성이 좋은지 시각적으로 검토합니다."
+          },
+          {
+            "id": 5,
+            "title": "카드 호버(Hover) 효과 및 링크 스타일링 완성",
+            "description": "사용자와의 상호작용을 높이기 위해 프로젝트 카드에 마우스를 올렸을 때 시각적인 피드백을 제공하는 호버 효과를 추가합니다. 또한, 카드 내의 링크 스타일을 명확하게 다듬습니다.",
+            "dependencies": [
+              "5.4"
+            ],
+            "details": "`.project-card:hover` 선택자를 사용하여 `transform: translateY(-5px);`나 `box-shadow` 값을 변경하는 효과를 추가합니다. 부드러운 전환을 위해 `transition` 속성을 `.project-card`에 적용합니다. `.project-links a`에 호버 효과(예: 색상 변경)를 추가하여 클릭 가능함을 명확히 합니다.",
+            "status": "done",
+            "testStrategy": "각 프로젝트 카드에 마우스를 올렸을 때 부드러운 시각적 효과가 나타나는지 확인합니다. GitHub 및 데모 링크에 마우스를 올렸을 때 스타일이 변경되는지 테스트합니다."
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "'Contact' 섹션 및 소셜 링크 구현",
+        "description": "방문자가 연락할 수 있는 이메일 주소와 GitHub, LinkedIn 등 외부 프로필로 연결되는 아이콘 링크를 포함하는 'Contact' 섹션을 구현합니다.",
+        "details": "주요 작업: 1. 이메일 주소를 텍스트 또는 `mailto:` 링크로 표시. 2. Font Awesome, SVG 아이콘 등을 사용하여 소셜 미디어 링크를 시각적으로 표현. 3. 각 아이콘에 올바른 외부 프로필 URL을 연결합니다.",
+        "testStrategy": "이메일 주소가 정확하게 표시되는지 확인합니다. 각 소셜 아이콘 링크를 클릭했을 때 올바른 외부 페이지로 이동하는지 테스트합니다.",
+        "priority": "medium",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "'Contact' 섹션 기본 HTML 구조 추가",
+            "description": "index.html 파일에 'Contact' 섹션의 기본 시맨틱 마크업을 추가합니다. 이 구조에는 섹션 제목, 이메일 주소 링크, 그리고 소셜 링크 아이콘을 담을 컨테이너가 포함됩니다.",
+            "dependencies": [],
+            "details": "1. `index.html` 내부에 `id=\"contact\"`를 가진 `<section>` 태그를 생성합니다. 2. 섹션 내에 `<h2>Contact</h2>`와 같은 제목을 추가합니다. 3. 이메일 주소를 표시하고 클릭 시 메일 클라이언트가 열리도록 `<p><a href=\"mailto:your-email@example.com\">your-email@example.com</a></p>` 형태로 마크업을 작성합니다. 4. 소셜 링크 아이콘들을 묶어줄 `<div class=\"social-links\">` 컨테이너를 생성합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 'Contact' 섹션 제목과 이메일 주소가 올바르게 표시되는지 확인합니다. 이메일 링크를 클릭했을 때 기본 메일 앱이 실행되는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "Font Awesome 아이콘 라이브러리 연동",
+            "description": "소셜 미디어 아이콘을 사용하기 위해 Font Awesome 라이브러리를 프로젝트에 추가합니다. CDN을 사용하여 간편하게 연동합니다.",
+            "dependencies": [],
+            "details": "1. Font Awesome 웹사이트에서 제공하는 최신 버전의 CDN 링크(CSS)를 복사합니다. 2. `index.html` 파일의 `<head>` 섹션 안에 해당 `<link>` 태그를 붙여넣어 라이브러리를 로드합니다.",
+            "status": "done",
+            "testStrategy": "임시로 `index.html`의 `<body>`에 `<i class=\"fas fa-check\"></i>` 같은 테스트 아이콘을 추가한 후, 브라우저에서 체크 아이콘이 정상적으로 렌더링되는지 확인하여 연동 성공 여부를 검증합니다."
+          },
+          {
+            "id": 3,
+            "title": "소셜 미디어 아이콘 및 프로필 링크 구현",
+            "description": "이전에 생성한 소셜 링크 컨테이너 내부에 Font Awesome 아이콘을 사용하여 GitHub, LinkedIn 등의 외부 프로필로 연결되는 링크를 구현합니다.",
+            "dependencies": [
+              "6.1",
+              "6.2"
+            ],
+            "details": "1. `div.social-links` 컨테이너 안에 GitHub, LinkedIn 프로필로 연결될 `<a>` 태그들을 추가합니다. 2. 각 `<a>` 태그의 `href` 속성에 자신의 실제 프로필 URL을 입력합니다. 3. 링크가 새 탭에서 열리도록 `target=\"_blank\"`와 `rel=\"noopener noreferrer\"` 속성을 추가합니다. 4. 각 `<a>` 태그 내부에 `<i class=\"fab fa-github\"></i>`, `<i class=\"fab fa-linkedin\"></i>` 와 같이 Font Awesome 아이콘 태그를 삽입합니다.",
+            "status": "done",
+            "testStrategy": "각 소셜 아이콘을 클릭했을 때, `href`에 지정된 올바른 외부 프로필 페이지가 새 탭에서 열리는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "'Contact' 섹션 전체 레이아웃 및 텍스트 스타일링",
+            "description": "style.css 파일을 수정하여 'Contact' 섹션이 다른 섹션들과 일관된 디자인을 갖도록 전체적인 레이아웃과 텍스트 스타일을 적용합니다.",
+            "dependencies": [
+              "6.1"
+            ],
+            "details": "1. `style.css`에 `#contact` 선택자를 사용하여 섹션의 패딩, 배경색, 텍스트 정렬(예: `text-align: center`) 등을 설정합니다. 2. 섹션 제목(`h2`)과 이메일 링크(`a`)의 폰트 크기, 색상, 여백 등을 다른 섹션의 스타일과 조화롭게 조정합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 'Contact' 섹션의 배경, 여백, 텍스트 정렬 및 폰트 스타일이 의도한 대로 적용되었는지 시각적으로 확인합니다."
+          },
+          {
+            "id": 5,
+            "title": "소셜 링크 아이콘 스타일 및 호버 효과 적용",
+            "description": "소셜 링크 아이콘들의 시각적 매력을 높이기 위해 크기, 색상, 간격을 조정하고, 사용자와의 상호작용을 위한 호버 효과를 추가합니다.",
+            "dependencies": [
+              "6.3"
+            ],
+            "details": "1. `style.css`에서 `.social-links a` 선택자를 사용하여 아이콘의 폰트 크기(아이콘 크기), 색상, 그리고 아이콘 간의 간격(예: `margin`)을 조정합니다. 2. `.social-links a:hover` 선택자를 사용하여 마우스를 아이콘 위에 올렸을 때 색상이 바뀌거나 약간 커지는 등의 시각적 피드백을 제공하는 CSS transition 효과를 추가합니다.",
+            "status": "done",
+            "testStrategy": "각 소셜 아이콘에 마우스를 올렸을 때 색상이나 크기 변경 등 호버 효과가 부드럽게 적용되는지 확인합니다. 아이콘들의 정렬과 간격이 적절한지 확인합니다."
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "푸터(Footer) 구현",
+        "description": "페이지 최하단에 간단한 저작권 정보와 소셜 링크를 포함하는 푸터를 구현합니다.",
+        "details": "주요 작업: 1. `<footer>` 태그 내에 저작권 문구(`© 2024 [Your Name]`)를 추가. 2. (선택 사항) 'Contact' 섹션의 소셜 링크를 푸터에 반복하여 배치합니다.",
+        "testStrategy": "푸터가 페이지의 가장 아래쪽에 위치하는지 확인합니다. 저작권 정보가 올바르게 표시되는지 검토합니다.",
+        "priority": "low",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "<footer> HTML 구조 및 저작권 텍스트 추가",
+            "description": "index.html 파일의 <footer> 태그 내부에 저작권 정보를 담을 <p> 태그를 추가하고, 명시된 저작권 문구('© 2024 [Your Name]')를 삽입합니다.",
+            "dependencies": [],
+            "details": "기존에 Task 1에서 생성된 <footer> 태그를 찾아서 그 안에 `<div class=\"footer-content\">`와 같은 컨테이너를 만들고, 그 안에 `<p class=\"copyright\">© 2024 Your Name</p>` 형태로 저작권 텍스트를 추가합니다. 'Your Name' 부분은 실제 이름으로 변경해야 합니다.",
+            "status": "done",
+            "testStrategy": "브라우저에서 index.html을 열었을 때 페이지 최하단에 저작권 텍스트가 표시되는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "푸터 기본 레이아웃 및 배경 스타일링",
+            "description": "style.css 파일에 푸터의 기본 스타일을 정의합니다. 페이지의 다른 섹션과 구분되도록 배경색, 내부 여백(padding), 텍스트 정렬 등을 설정합니다.",
+            "dependencies": [
+              "7.1"
+            ],
+            "details": "style.css에서 `footer` 선택자를 사용하여 스타일을 적용합니다. 예: `background-color: #333;`, `color: #fff;`, `padding: 20px 0;`, `text-align: center;`. 프로젝트의 전체적인 디자인 통일성을 위해 기존에 정의된 색상 변수가 있다면 활용합니다.",
+            "status": "done",
+            "testStrategy": "푸터 영역에 지정된 배경색과 패딩이 적용되었는지, 내부 콘텐츠(저작권 텍스트)가 중앙에 정렬되었는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "소셜 미디어 링크 HTML 구조 추가",
+            "description": "'Contact' 섹션에 사용될 소셜 미디어 링크 목록을 푸터에 미리 추가합니다. <ul>과 <li>를 사용하여 링크 목록을 구성하고, 각 링크에는 아이콘을 포함시킵니다.",
+            "dependencies": [
+              "7.1"
+            ],
+            "details": "저작권 텍스트 아래에 `<ul class=\"social-links\">` 목록을 생성합니다. 각 `<li>` 안에 `<a>` 태그를 사용하여 GitHub, LinkedIn 등 소셜 프로필 링크를 연결합니다. 아이콘 라이브러리(예: Font Awesome)를 사용할 경우, `<a>` 태그 안에 `<i class=\"fab fa-github\"></i>`와 같이 아이콘 태그를 추가합니다.",
+            "status": "done",
+            "testStrategy": "HTML 코드 상에서 소셜 링크 목록이 ul, li, a 태그로 올바르게 구조화되었는지 확인하고, 브라우저에서 링크 아이콘(또는 텍스트)이 나타나는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "소셜 미디어 링크 스타일링",
+            "description": "푸터에 추가된 소셜 미디어 링크 목록의 스타일을 지정합니다. 목록 기호를 제거하고, 링크들을 가로로 정렬하며, 아이콘의 크기와 색상, 간격을 조정합니다.",
+            "dependencies": [
+              "7.2",
+              "7.3"
+            ],
+            "details": "style.css에서 `.social-links` 클래스에 `list-style: none;`, `padding: 0;`, `display: flex;`, `justify-content: center;`, `gap: 15px;` 등을 적용하여 가로로 배치합니다. `.social-links a` 선택자를 사용하여 아이콘의 `font-size`, `color` 등을 설정합니다.",
+            "status": "done",
+            "testStrategy": "소셜 링크들이 기본 목록 스타일(점) 없이 가로로 나열되는지 확인합니다. 아이콘 크기, 색상, 간격이 의도한 대로 적용되었는지 검토합니다."
+          },
+          {
+            "id": 5,
+            "title": "소셜 미디어 링크 호버(Hover) 효과 추가",
+            "description": "사용자 경험 향상을 위해 소셜 미디어 링크 아이콘에 마우스를 올렸을 때 시각적인 피드백을 제공하는 호버 효과를 추가합니다.",
+            "dependencies": [
+              "7.4"
+            ],
+            "details": "style.css에서 `.social-links a:hover` 가상 클래스를 사용하여 스타일을 정의합니다. 예를 들어, 아이콘의 색상을 변경하거나 `transform: scale(1.1);`을 적용하여 약간 커지는 효과를 줄 수 있습니다. 부드러운 전환을 위해 `.social-links a`에 `transition: all 0.3s ease;` 속성을 추가합니다.",
+            "status": "done",
+            "testStrategy": "각 소셜 링크 아이콘에 마우스를 올렸을 때 색상이 변경되거나 크기가 변하는 등 호버 효과가 부드럽게 작동하는지 확인합니다."
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "전체 페이지 반응형 디자인 적용",
+        "description": "데스크톱, 태블릿, 모바일 등 모든 화면 크기에서 웹사이트가 깨짐 없이 자연스럽게 보이도록 CSS 미디어 쿼리를 사용하여 반응형 디자인을 적용합니다.",
+        "details": "주요 작업: 1. 주요 분기점(breakpoint)을 설정 (예: 768px, 480px). 2. 미디어 쿼리를 사용하여 화면 크기에 따라 폰트 크기, 레이아웃(예: 그리드 컬럼 수), 여백 등을 조정. 3. 모바일 화면에서는 내비게이션 메뉴를 햄버거 메뉴로 변경하는 것을 고려합니다.",
+        "testStrategy": "브라우저 개발자 도구의 반응형 디자인 모드를 사용하여 다양한 화면 크기에서 레이아웃이 깨지지 않는지 확인합니다. 실제 모바일 기기에서도 테스트를 진행합니다.",
+        "priority": "high",
+        "dependencies": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "반응형 디자인 기본 설정 및 Breakpoint 정의",
+            "description": "모든 반응형 디자인의 기초가 되는 viewport 메타 태그를 index.html에 추가하고, style.css 파일에 주요 분기점(breakpoint)을 미디어 쿼리 변수로 설정합니다.",
+            "dependencies": [],
+            "details": "1. `index.html`의 `<head>` 태그 안에 `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`를 추가합니다. 2. `style.css` 최상단 또는 별도의 섹션에 태블릿(예: 768px)과 모바일(예: 480px) 화면을 위한 미디어 쿼리 구문을 `@media (max-width: 768px) { ... }` 와 같이 미리 정의해 둡니다.",
+            "status": "done",
+            "testStrategy": "`index.html`을 브라우저에서 열고 개발자 도구의 Elements 탭에서 viewport 메타 태그가 올바르게 적용되었는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "태블릿 화면 레이아웃 조정",
+            "description": "첫 번째 분기점인 768px 이하 화면(태블릿)에 맞춰 전체적인 레이아웃과 컴포넌트 스타일을 조정합니다. 데스크톱의 넓은 레이아웃을 중간 크기 화면에 맞게 최적화합니다.",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "1. `style.css`에 정의된 768px 미디어 쿼리 내부에 스타일을 작성합니다. 2. 전체 컨테이너의 `max-width`와 `padding`을 조정합니다. 3. 'Projects' 또는 'Skills' 섹션의 그리드 컬럼 수를 3개에서 2개로 줄이는 등 레이아웃을 변경합니다. 4. 전반적인 폰트 크기와 여백을 태블릿 환경에 맞게 소폭 줄입니다.",
+            "status": "done",
+            "testStrategy": "브라우저 개발자 도구의 반응형 모드를 사용하여 화면 너비를 768px 이하로 설정하고, 레이아웃이 2열로 변경되고 여백과 폰트 크기가 적절하게 조정되었는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "모바일 화면 레이아웃 조정",
+            "description": "가장 작은 분기점인 480px 이하 화면(모바일)에 맞춰 콘텐츠가 세로로 자연스럽게 나열되도록 레이아웃을 1열 구조로 변경하고 가독성을 확보합니다.",
+            "dependencies": [
+              "8.2"
+            ],
+            "details": "1. `style.css`에 정의된 480px 미디어 쿼리 내부에 스타일을 작성합니다. 2. 'Projects' 및 'Skills' 섹션의 그리드 레이아웃을 `grid-template-columns: 1fr;`로 변경하여 1열로 만듭니다. 3. 각 섹션의 상하 여백(padding)을 조정하여 모바일 화면에서 답답해 보이지 않도록 합니다. 4. 제목(h1, h2)과 본문(p) 폰트 크기를 모바일 환경에 맞게 재조정합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 개발자 도구에서 화면 너비를 480px 이하로 설정하고, 모든 콘텐츠가 세로 1열로 잘 정렬되는지, 텍스트가 너무 크거나 작지 않은지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "모바일용 햄버거 메뉴 구현",
+            "description": "모바일 화면(768px 이하)에서는 기존의 가로 내비게이션 메뉴를 숨기고, 클릭 시 메뉴가 나타나는 햄버거 아이콘을 구현합니다.",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "1. `index.html`의 `<header>` 내부에 햄버거 아이콘으로 사용할 버튼 또는 div 태그를 추가합니다. 2. CSS를 사용하여 768px 이하 화면에서는 기존 `<nav>` 메뉴를 숨기고(`display: none;`) 햄버거 아이콘만 표시합니다. 3. JavaScript를 사용하여 햄버거 아이콘 클릭 시 숨겨진 `<nav>` 메뉴가 나타나고, 다시 클릭하면 사라지도록 토글 기능을 구현합니다. (예: 'active' 클래스 추가/제거)",
+            "status": "done",
+            "testStrategy": "화면 너비를 768px 이하로 줄였을 때 내비게이션 메뉴가 햄버거 아이콘으로 바뀌는지 확인합니다. 아이콘을 클릭했을 때 메뉴가 정상적으로 나타나고 사라지는지 테스트합니다."
+          },
+          {
+            "id": 5,
+            "title": "전체 페이지 반응형 스타일 미세 조정 및 테스트",
+            "description": "모든 주요 분기점에서 각 컴포넌트(버튼, 입력 필드, 푸터 등)의 스타일이 깨지지 않는지 확인하고, 화면 크기를 줄이고 늘리는 과정에서 레이아웃이 자연스럽게 변경되는지 최종 검토 및 수정합니다.",
+            "dependencies": [
+              "8.3",
+              "8.4"
+            ],
+            "details": "1. 데스크톱, 태블릿, 모바일 각 뷰에서 푸터의 레이아웃과 폰트 크기를 점검합니다. 2. 'Contact' 섹션의 폼 요소들이 화면 크기에 맞게 너비가 잘 조절되는지 확인합니다. 3. 브라우저 창 크기를 직접 조절하면서 분기점 사이의 구간에서 레이아웃이 어색하게 변하는 부분이 없는지 확인하고 필요시 추가 미디어 쿼리를 작성하여 수정합니다.",
+            "status": "done",
+            "testStrategy": "브라우저 개발자 도구를 사용하여 다양한 기기 프리셋(iPhone, iPad 등)에서 웹사이트를 확인합니다. 실제 모바일 기기에서 접속하여 의도한 대로 보이는지 최종 검증합니다."
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "웹 접근성 및 성능 최적화",
+        "description": "기본적인 웹 접근성 표준을 준수하고 페이지 로딩 성능을 개선합니다.",
+        "details": "주요 작업: 1. 모든 `<img>` 태그에 의미 있는 `alt` 속성 추가. 2. 키보드만으로 내비게이션 및 링크 이동이 가능한지 확인. 3. 이미지 파일을 압축하여 파일 크기를 줄임 (예: TinyPNG 사용). 4. CSS/JS 파일 압축(minification)을 고려합니다.",
+        "testStrategy": "Lighthouse, WAVE 같은 도구를 사용하여 접근성 점수를 확인하고 문제를 수정합니다. 페이지 로딩 속도가 3초 이내인지 측정합니다.",
+        "priority": "medium",
+        "dependencies": [
+          8
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "모든 <img> 태그에 의미 있는 alt 속성 추가",
+            "description": "index.html 파일을 분석하여 모든 <img> 태그를 찾고, 각 이미지의 내용이나 목적을 설명하는 의미 있는 대체 텍스트(alt 속성)를 추가합니다. 스크린 리더 사용자의 접근성을 보장하기 위한 필수 작업입니다.",
+            "dependencies": [],
+            "details": "1. `index.html` 파일을 엽니다. 2. 모든 `<img>` 태그를 검토합니다. 3. 프로필 이미지에는 '작성자 이름 - 프로필 사진'과 같이, 프로젝트 이미지에는 '프로젝트 이름 - 스크린샷'과 같이 구체적인 설명을 `alt` 속성으로 추가합니다. 장식용 이미지는 `alt=\"\"`로 비워둡니다.",
+            "status": "done",
+            "testStrategy": "브라우저 개발자 도구에서 이미지를 비활성화했을 때 alt 텍스트가 올바르게 표시되는지 확인합니다. WAVE나 Lighthouse 같은 접근성 검사 도구에서 이미지 alt 텍스트 관련 경고가 없는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": "키보드 내비게이션 및 포커스 상태 개선",
+            "description": "키보드만 사용하여 웹사이트의 모든 링크, 버튼, 입력 필드 등 상호작용 가능한 요소를 탐색할 수 있도록 보장합니다. 현재 포커스된 요소를 명확하게 시각적으로 표시하기 위해 CSS `:focus` 스타일을 추가하거나 개선합니다.",
+            "dependencies": [],
+            "details": "1. `style.css` 파일을 엽니다. 2. `a:focus`, `button:focus`, `input:focus` 등 포커스 가능한 요소에 대한 CSS 규칙을 추가합니다. 3. 기본 `outline`을 제거했다면, `box-shadow`나 `border` 등 명확한 대체 스타일을 적용합니다. 4. Tab 키와 Shift+Tab 키를 사용하여 페이지의 모든 링크와 버튼을 순차적으로 이동할 수 있는지 직접 테스트합니다.",
+            "status": "done",
+            "testStrategy": "마우스를 사용하지 않고 Tab 키만으로 헤더 내비게이션부터 푸터까지 모든 링크와 버튼을 순서대로 이동할 수 있는지 확인합니다. 현재 선택된(포커스된) 요소가 시각적으로 명확하게 구분되는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "이미지 파일 압축 및 최적화",
+            "description": "웹사이트 로딩 속도를 개선하기 위해 `assets/images` 폴더에 있는 모든 이미지 파일의 크기를 줄입니다. 이미지 품질을 크게 저하시키지 않으면서 파일 크기를 최소화하는 것을 목표로 합니다.",
+            "dependencies": [],
+            "details": "1. `assets/images` 디렉토리의 모든 이미지 파일(JPG, PNG 등)을 식별합니다. 2. TinyPNG, Squoosh와 같은 온라인 이미지 압축 도구를 사용하여 각 이미지 파일을 압축합니다. 3. 압축된 이미지 파일을 다운로드하여 기존 파일을 덮어씁니다. 파일 이름은 동일하게 유지합니다.",
+            "status": "done",
+            "testStrategy": "이미지 압축 전후의 총 파일 크기를 비교하여 용량이 감소했는지 확인합니다. 브라우저에서 압축된 이미지가 시각적으로 깨지거나 품질이 심각하게 저하되지 않았는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "CSS 및 JavaScript 파일 압축(Minification)",
+            "description": "CSS와 JavaScript 파일에서 불필요한 공백, 주석 등을 제거하여 파일 크기를 줄입니다. 이를 통해 파일 다운로드 시간을 단축하고 페이지 로딩 성능을 향상시킵니다.",
+            "dependencies": [],
+            "details": "1. `style.css`와 `script.js` 파일의 복사본을 만듭니다. 2. 온라인 Minifier 도구(예: Toptal's JS/CSS Minifier)를 사용하여 각 파일의 코드를 압축합니다. 3. 압축된 코드를 각각 `style.min.css`, `script.min.js` 라는 새 파일로 저장합니다. 4. `index.html` 파일에서 CSS 링크와 JS 스크립트 소스를 이 minified 버전 파일로 교체합니다. (`<link href=\"style.min.css\">`, `<script src=\"script.min.js\">`)",
+            "status": "done",
+            "testStrategy": "minified 파일을 연결한 후 웹사이트가 이전과 동일하게 정상적으로 렌더링되고 모든 스크립트 기능이 작동하는지 확인합니다. 브라우저 개발자 도구의 Network 탭에서 CSS 및 JS 파일 크기가 감소했는지 확인합니다."
+          },
+          {
+            "id": 5,
+            "title": "Lighthouse를 사용한 최종 접근성 및 성능 감사 및 수정",
+            "description": "이전 단계들의 최적화 작업이 효과가 있었는지 확인하고, 추가적으로 개선할 점을 찾기 위해 브라우저 개발자 도구의 Lighthouse를 사용하여 종합적인 감사를 실행합니다. 보고서에 나타난 주요 문제점들을 수정합니다.",
+            "dependencies": [
+              "9.1",
+              "9.2",
+              "9.3",
+              "9.4"
+            ],
+            "details": "1. Chrome 브라우저에서 웹사이트를 엽니다. 2. 개발자 도구(F12)를 열고 Lighthouse 탭으로 이동합니다. 3. 'Accessibility'와 'Performance' 카테고리를 선택하고 보고서를 생성합니다. 4. 보고서에 제시된 문제점(예: 명암비 부족, 시맨틱 HTML 구조 문제 등)을 분석하고 관련 코드를 수정하여 점수를 개선합니다.",
+            "status": "done",
+            "testStrategy": "Lighthouse 감사 후 Accessibility와 Performance 점수가 이전보다 향상되었는지 확인합니다. 목표 점수(예: 90점 이상)를 설정하고 달성할 때까지 보고서의 제안에 따라 수정 및 재검사를 반복합니다."
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "정적 호스팅 플랫폼에 배포",
+        "description": "완성된 웹사이트를 GitHub Pages, Vercel, 또는 Netlify와 같은 정적 사이트 호스팅 플랫폼에 배포하여 온라인으로 접속할 수 있도록 합니다.",
+        "details": "주요 작업: 1. GitHub 저장소를 생성하고 코드를 푸시. 2. 선택한 호스팅 플랫폼에 GitHub 저장소를 연결. 3. 빌드 및 배포 설정을 구성하고 첫 배포를 실행합니다.",
+        "testStrategy": "배포된 URL로 접속했을 때 웹사이트가 정상적으로 로드되고 모든 기능이 의도한 대로 작동하는지 최종 확인합니다.",
+        "priority": "high",
+        "dependencies": [
+          9
+        ],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "GitHub 저장소 생성 및 로컬 Git 초기화",
+            "description": "프로젝트를 관리하고 호스팅 플랫폼과 연동하기 위해 GitHub에 새로운 public 저장소를 생성합니다. 로컬 프로젝트 디렉토리에서 Git을 초기화하고 원격 저장소로 연결합니다.",
+            "dependencies": [],
+            "details": "1. GitHub.com에서 새 저장소(repository)를 생성합니다. (Public으로 설정) 2. 로컬 프로젝트의 루트 디렉토리에서 터미널을 열고 `git init` 명령어를 실행합니다. 3. `git remote add origin <GitHub_Repository_URL>` 명령어를 사용하여 로컬 저장소와 원격 저장소를 연결합니다. 4. `git branch -M main` 명령어로 기본 브랜치 이름을 'main'으로 설정합니다.",
+            "status": "pending",
+            "testStrategy": "터미널에서 `git remote -v` 명령어를 실행했을 때, 설정한 GitHub 저장소의 URL이 fetch와 push용으로 올바르게 출력되는지 확인합니다."
+          },
+          {
+            "id": 2,
+            "title": ".gitignore 파일 생성 및 첫 코드 푸시",
+            "description": "운영체제나 코드 에디터가 자동으로 생성하는 불필요한 파일들이 저장소에 포함되지 않도록 `.gitignore` 파일을 작성합니다. 이후, 프로젝트의 모든 코드를 원격 저장소에 푸시합니다.",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "1. 프로젝트 루트 디렉토리에 `.gitignore` 파일을 생성합니다. 2. 파일 내에 `.DS_Store`, `Thumbs.db`, `/node_modules`, `/.vscode`, `/.idea` 등 무시할 파일 및 폴더 목록을 추가합니다. 3. `git add .` 명령어로 모든 파일을 스테이징합니다. 4. `git commit -m \"Initial commit: Add project files\"` 명령어로 커밋합니다. 5. `git push -u origin main` 명령어로 원격 저장소에 푸시합니다.",
+            "status": "pending",
+            "testStrategy": "GitHub 저장소 페이지를 새로고침했을 때, 프로젝트 파일들이 모두 업로드되었는지 확인하고 `.gitignore`에 명시된 파일들은 보이지 않는지 확인합니다."
+          },
+          {
+            "id": 3,
+            "title": "Vercel 가입 및 GitHub 계정 연동",
+            "description": "정적 사이트 호스팅 플랫폼인 Vercel에 가입하고, 배포할 프로젝트가 있는 GitHub 계정을 Vercel에 연동하여 저장소에 접근할 수 있는 권한을 부여합니다.",
+            "dependencies": [],
+            "details": "1. vercel.com에 접속하여 'Sign Up' 버튼을 클릭합니다. 2. 'Continue with GitHub' 옵션을 선택하여 GitHub 계정으로 가입 및 로그인을 진행합니다. 3. Vercel이 GitHub 저장소에 접근할 수 있도록 권한을 승인합니다. (모든 저장소 또는 특정 저장소 선택 가능)",
+            "status": "pending",
+            "testStrategy": "Vercel 대시보드에 성공적으로 로그인되고, GitHub 계정 이름이 프로필에 표시되는지 확인합니다."
+          },
+          {
+            "id": 4,
+            "title": "Vercel 프로젝트 생성 및 배포 설정",
+            "description": "Vercel 대시보드에서 GitHub 저장소를 가져와 새 프로젝트를 생성합니다. 프로젝트의 빌드 및 출력 설정을 구성하고 첫 배포를 실행합니다.",
+            "dependencies": [
+              "10.2",
+              "10.3"
+            ],
+            "details": "1. Vercel 대시보드에서 'Add New...' -> 'Project'를 선택합니다. 2. 'Import Git Repository' 목록에서 이전에 생성한 GitHub 저장소를 찾아 'Import' 버튼을 클릭합니다. 3. 'Framework Preset'은 'Other'로 둡니다. 4. 이 프로젝트는 별도의 빌드 과정이 없으므로 'Build and Output Settings' 섹션의 모든 항목을 기본값(비어 있음)으로 둡니다. 5. 'Deploy' 버튼을 클릭하여 배포를 시작합니다.",
+            "status": "pending",
+            "testStrategy": "Vercel 프로젝트 페이지에서 빌드 로그를 확인하여 오류 없이 배포가 성공적으로 완료되는지 확인합니다. 'Congratulations!' 메시지와 함께 사이트 미리보기가 나타나야 합니다."
+          },
+          {
+            "id": 5,
+            "title": "배포된 웹사이트 최종 확인",
+            "description": "배포가 완료된 후 Vercel에서 제공하는 고유 URL로 접속하여 웹사이트가 온라인상에서 정상적으로 표시되고 모든 기능이 의도한 대로 작동하는지 최종적으로 확인합니다.",
+            "dependencies": [
+              "10.4"
+            ],
+            "details": "1. Vercel 프로젝트 대시보드에서 제공하는 기본 도메인(예: `your-project-name.vercel.app`)을 클릭하여 배포된 사이트로 이동합니다. 2. 웹사이트의 모든 페이지와 섹션이 올바르게 로드되는지 확인합니다. 3. 내비게이션 링크, 소셜 미디어 아이콘 링크 등 모든 링크가 정상적으로 작동하는지 클릭하여 테스트합니다. 4. 브라우저 개발자 도구의 콘솔 탭을 열어 에러가 없는지 확인합니다.",
+            "status": "pending",
+            "testStrategy": "배포된 URL로 접속했을 때 로컬 환경에서 보던 것과 동일한 웹사이트가 나타나고, 모든 상호작용(스크롤, 링크 클릭 등)이 문제없이 작동하는지 확인합니다."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-10-04T00:29:47.857Z",
+      "updated": "2025-10-04T02:24:24.110Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
